@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>9eee96c9-3120-4cbe-9ef9-598d0f2a05c5</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>.</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\LuoliCommon\LuoliCommon.csproj" />
+    <ProjectReference Include="..\..\Common\LuoliDatabase\LuoliDatabase.csproj" />
+    <ProjectReference Include="..\..\Common\LuoliUtils\LuoliUtils.csproj" />
+  </ItemGroup>
+
+</Project>
