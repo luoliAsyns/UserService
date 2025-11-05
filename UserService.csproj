@@ -7,6 +7,8 @@
     <UserSecretsId>9eee96c9-3120-4cbe-9ef9-598d0f2a05c5</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerfileContext>.</DockerfileContext>
+    <AssemblyVersion>25</AssemblyVersion>
+    <FileVersion>25.11.5.1</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
