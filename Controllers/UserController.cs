@@ -2,20 +2,21 @@
 using LuoliCommon.DTO.User;
 using LuoliCommon.Entities;
 using LuoliCommon.Enums;
+using LuoliCommon.Interfaces;
 using MethodTimer;
 using Microsoft.AspNetCore.Mvc;
 
 namespace UserService.Controllers
 {
-    public class UserController : Controller
+    public class UserController : Controller, IUserService
     {
         private readonly LuoliCommon.Logger. ILogger _logger;
-        private readonly IUserService _userService;
+        private readonly IUserRepo _userRepo;
 
-        public UserController(LuoliCommon.Logger.ILogger logger, IUserService userService)
+        public UserController(LuoliCommon.Logger.ILogger logger, IUserRepo userRepo)
         {
             _logger = logger;
-            _userService = userService;
+            _userRepo = userRepo;
         }
 
 
@@ -35,7 +36,7 @@ namespace UserService.Controllers
                     data = false
                 };
             }
-            return await _userService.Validate(re.UserName, re.Password);
+            return await _userRepo.Login(re.UserName, re.Password);
         }
 
 
@@ -54,7 +55,7 @@ namespace UserService.Controllers
                     data = false
                 };
             }
-            return await _userService.ChangePassword(re.UserName, re.Password);
+            return await _userRepo.ChangePassword(re.UserName, re.Password);
         }
 
         [Time]
@@ -72,7 +73,7 @@ namespace UserService.Controllers
                     data = string.Empty
                 };
             }
-            return await _userService.Register(re.UserName, re.Phone, re.Gender);
+            return await _userRepo.Register(re.UserName, re.Phone, re.Gender);
         }
     }
 }

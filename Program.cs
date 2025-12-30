@@ -25,6 +25,7 @@ namespace UserService
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
+
             bool result = false;
             string configFolder = "/app/User/configs";
 
@@ -151,10 +152,9 @@ namespace UserService
             #endregion
 
           
-
             #region зЂВс IUserService
 
-            builder.Services.AddScoped<IUserService, SqlSugarUserService>();
+            builder.Services.AddScoped<IUserRepo, SqlSugarUserRepo>();
 
             #endregion
 

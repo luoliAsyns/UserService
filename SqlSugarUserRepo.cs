@@ -8,7 +8,7 @@ using System.ServiceModel.Channels;
 
 namespace UserService
 {
-    public class SqlSugarUserService : IUserService
+    public class SqlSugarUserRepo : IUserRepo
     {
         // 注入的依赖项
         private readonly LuoliCommon.Logger.ILogger _logger;
@@ -16,7 +16,7 @@ namespace UserService
 
 
         // 构造函数注入
-        public SqlSugarUserService(LuoliCommon.Logger.ILogger logger, SqlSugarClient sqlClient)
+        public SqlSugarUserRepo(LuoliCommon.Logger.ILogger logger, SqlSugarClient sqlClient)
         {
             _logger = logger;
             _sqlClient = sqlClient;
@@ -73,7 +73,7 @@ namespace UserService
             return result;
         }
 
-        public async Task<ApiResponse<bool>> Validate(string userName, string password)
+        public async Task<ApiResponse<bool>> Login(string userName, string password)
         {
             var result = new ApiResponse<bool>();
             result.code = EResponseCode.Fail;
@@ -156,5 +156,7 @@ namespace UserService
             }
             return result;
         }
+
+      
     }
 }
